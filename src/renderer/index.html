@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>DevManager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <img class="topbar-logo" src="../assets/icon.png" alt="DevManager" id="topbar-logo">
+    <span class="topbar-title">DevManager</span>
+    <div class="topbar-meta" id="topbar-meta">
+      <span id="meta-host"></span>
+      <span id="meta-mem"></span>
+      <span id="meta-uptime"></span>
+      <button class="auth-badge" id="auth-badge" title="Click para autenticar sudo">
+      <span class="auth-dot"></span>
+      <span id="auth-label">Sin autenticar</span>
+    </button>
+  </div>
+  </header>
+
+  <!-- Body -->
+  <div class="body">
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <button class="nav-item active" data-panel="services">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        <span class="nav-label">Services</span>
+      </button>
+      <button class="nav-item" data-panel="autostart">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span class="nav-label">Autostart</span>
+      </button>
+      <button class="nav-item" data-panel="tools">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span class="nav-label">Dev Tools</span>
+      </button>
+      <button class="nav-item" data-panel="system">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="nav-label">System</span>
+      </button>
+      <button class="nav-item" data-panel="settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-label">Settings</span>
+      </button>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-version" id="sidebar-version">v2.0.0</div>
+    </nav>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- Update banner -->
+      <div class="update-banner" id="update-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="update-message">Nueva version disponible.</span>
+        <button class="btn btn-primary btn-sm" id="btn-download-update">Descargar</button>
+        <button class="btn btn-ghost btn-sm" id="btn-dismiss-update">Ignorar</button>
+      </div>
+
+      <!-- SERVICES panel -->
+      <div class="panel active" id="panel-services">
+        <div class="page-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          <h1 class="page-title">Services</h1>
+          <span class="badge" id="services-count">–</span>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-services">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="services-filter"></div>
+        <div class="grid" id="services-grid">
+          <div class="loader">Detecting installed services...</div>
+        </div>
+      </div>
+
+      <!-- AUTOSTART panel -->
+      <div class="panel" id="panel-autostart">
+        <div class="page-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <h1 class="page-title">Autostart</h1>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-autostart">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="autostart-list" id="autostart-list">
+          <div class="loader">Reading autostart entries...</div>
+        </div>
+      </div>
+
+      <!-- DEV TOOLS panel -->
+      <div class="panel" id="panel-tools">
+        <div class="page-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <h1 class="page-title">Dev Tools</h1>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-tools">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="filter-bar" id="tools-filter"></div>
+        <div class="grid grid-sm" id="tools-grid">
+          <div class="loader">Detecting tools...</div>
+        </div>
+      </div>
+
+      <!-- SYSTEM panel -->
+      <div class="panel" id="panel-system">
+        <div class="page-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <h1 class="page-title">System</h1>
+          <div class="page-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-system">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="sysinfo-grid" id="system-grid">
+          <div class="loader">Loading system info...</div>
+        </div>
+      </div>
+
+      <!-- SETTINGS panel -->
+      <div class="panel" id="panel-settings">
+        <div class="page-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <h1 class="page-title">Settings</h1>
+        </div>
+
+        <!-- Appearance -->
+        <div class="settings-section">
+          <div class="settings-section-title">Appearance</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">Theme</div>
+              <div class="settings-desc">Light or dark interface</div>
+            </div>
+            <select class="select" id="setting-theme">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">Accent color</div>
+              <div class="settings-desc">Main highlight color used across the UI</div>
+            </div>
+            <div class="color-swatches" id="accent-swatches">
+              <div class="swatch active" data-color="#3b82f6" style="background:#3b82f6" title="Blue"></div>
+              <div class="swatch" data-color="#8b5cf6" style="background:#8b5cf6" title="Purple"></div>
+              <div class="swatch" data-color="#06b6d4" style="background:#06b6d4" title="Cyan"></div>
+              <div class="swatch" data-color="#10b981" style="background:#10b981" title="Green"></div>
+              <div class="swatch" data-color="#f59e0b" style="background:#f59e0b" title="Amber"></div>
+              <div class="swatch" data-color="#ef4444" style="background:#ef4444" title="Red"></div>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">Font size</div>
+              <div class="settings-desc">Interface text size</div>
+            </div>
+            <select class="select" id="setting-fontsize">
+              <option value="small">Small (13px)</option>
+              <option value="normal" selected>Normal (14px)</option>
+              <option value="large">Large (15px)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Behavior -->
+        <div class="settings-section">
+          <div class="settings-section-title">Behavior</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">System info refresh interval</div>
+              <div class="settings-desc">How often to refresh CPU/RAM stats (seconds)</div>
+            </div>
+            <select class="select" id="setting-refresh">
+              <option value="10">10s</option>
+              <option value="30" selected>30s</option>
+              <option value="60">60s</option>
+              <option value="0">Manual only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Updates -->
+        <div class="settings-section">
+          <div class="settings-section-title">Updates</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">GitHub repository</div>
+              <div class="settings-desc">Used for automatic update checks (owner/repo)</div>
+            </div>
+            <input class="input" type="text" id="setting-github" placeholder="e.g. alan/devmanager">
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">Check for updates</div>
+              <div class="settings-desc" id="update-status-text">Manually check for a new version</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-check-updates">Check now</button>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="settings-section">
+          <div class="settings-section-title">About</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">Version</div>
+            </div>
+            <span class="settings-desc" id="about-version">v2.0.0</span>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-label">Platform</div>
+            </div>
+            <span class="settings-desc" id="about-platform"></span>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" id="btn-save-settings">Save settings</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+
+<!-- Password modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title">Autenticacion requerida</div>
+    <div class="modal-desc">Ingresa tu contrasena de Linux para controlar servicios del sistema. Se guarda en memoria por 5 minutos.</div>
+    <div class="modal-field">
+      <label class="modal-label" for="sudo-password">Contrasena</label>
+      <input class="modal-input" type="password" id="sudo-password" placeholder="tu contrasena" autocomplete="current-password">
+    </div>
+    <div class="modal-error" id="modal-error"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" id="modal-cancel">Cancelar</button>
+      <button class="btn btn-primary btn-sm" id="modal-confirm">Autenticar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "devmanager",
+  "version": "2.0.0",
+  "description": "System services and dev tools manager for Linux",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.0"
+  },
+  "build": {
+    "appId": "com.devmanager.app",
+    "productName": "DevManager",
+    "publish": [{ "provider": "github", "owner": "GITHUB_USER", "repo": "devmanager" }],
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Development",
+      "icon": "src/assets/icon.png"
+    }
+  }
+}
